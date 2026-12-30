@@ -6,7 +6,7 @@
 
 ## Overview
 
-Invariant Solutions is a software engineering consultancy. Its website is also an engineering project: a client-facing React and TypeScript application backed by a Python API and AWS infrastructure managed through Terraform.
+Invariant Solutions is a software engineering consultancy. Its website is also an engineering project: a client-facing React and TypeScript application backed by a Python API and AWS infrastructure managed through Terraform. The site is live, including its Claude-powered inquiry assistant.
 
 This repository documents architectural decisions and design considerations. **It does not contain the private application source, infrastructure definitions, credentials, or deployment configuration.**
 
@@ -32,17 +32,17 @@ This is a **logical component diagram**, not a network or AWS resource topology.
 | Backend | Python, FastAPI | Explicit API endpoints, validation, and Python ecosystem integration |
 | Compute | AWS Lambda | Managed, event-driven API hosting with limited server operations |
 | Infrastructure | Terraform | Repeatable, version-controlled infrastructure changes |
-| AI exploration | LLM-assisted inquiry experience | Explore how guided conversations could improve lead qualification and problem discovery |
+| AI assistant (live) | Claude | Helps visitors describe their technical problem; model output is validated before storage, and failures go to a human |
 | Abuse protection explored | Cloudflare Turnstile | Reduce automated inquiry abuse without relying solely on client-side checks |
 
-The table describes architectural choices and areas explored; it is **not a claim that every capability is deployed**.
+Everything in this table is live except Cloudflare Turnstile, which was explored. See [Implementation status](docs/implementation-status.md).
 
 ## Read the case study
 
 1. [System architecture](docs/architecture.md) — components, responsibilities, request flow, and deployment boundaries.
 2. [Security and operations](docs/security-and-operations.md) — trust boundaries, risks, observability, and operational considerations.
 3. [Architecture decisions](docs/decisions/README.md) — context, decisions, and tradeoffs.
-4. [Implementation status](docs/implementation-status.md) — what is in place, what is exploratory, and what this case study deliberately leaves out.
+4. [Implementation status](docs/implementation-status.md) — what is live, what was explored, and what this case study deliberately leaves out.
 
 ## Design principles
 
