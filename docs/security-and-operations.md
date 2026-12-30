@@ -7,7 +7,7 @@ This document describes **design expectations and review points**, not an indepe
 1. **Browser to API:** All browser inputs are untrusted, regardless of client-side validation.
 2. **API to third-party services:** External integrations require bounded privileges, timeouts, and controlled error handling.
 3. **Infrastructure deployment:** Deployment identities and application runtime identities should have separate, least-privilege permissions.
-4. **AI-assisted inquiry (if enabled):** Visitor content is untrusted input, not an instruction source for privileged tools.
+4. **AI-assisted inquiry:** Visitor content is untrusted input, not an instruction source for privileged tools.
 
 ## Security review points
 
