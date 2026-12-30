@@ -11,7 +11,7 @@ flowchart LR
   Browser[Browser] --> UI[React / TypeScript UI]
   UI -->|HTTPS API requests| API[FastAPI application]
   API --> Logic[Application services and validation]
-  Logic -. optional .-> AI[LLM provider integration]
+  Logic -. optional .-> AI[Claude integration]
   API -. runs on .-> Host[AWS Lambda]
   IaC[Terraform] -. manages infrastructure .-> Host
 ```
@@ -51,16 +51,16 @@ The exact deployment topology, resource names, regions, domain routing, and CI/C
 
 ## Inquiry and AI-assisted conversation
 
-The website design has explored an inquiry API and an AI-assisted chat experience. The intended purpose is to help visitors articulate their engineering problem and identify whether an engagement is appropriate, rather than claim to autonomously solve client production incidents.
+The live website includes a Claude-powered inquiry assistant alongside a conventional contact form. Its purpose is to help visitors articulate their engineering problem and identify whether an engagement is appropriate, rather than claim to autonomously solve client production incidents.
 
-**Proposed flow (exploratory):**
+**Flow:**
 
 1. Visitor initiates an inquiry or conversation.
-2. The server validates the request and applies abuse controls.
-3. An optional AI service helps structure requirements and clarify scope.
-4. The system presents an appropriate next step for human follow-up.
+2. The assistant helps the visitor structure requirements and clarify scope.
+3. The server validates model output before storing it.
+4. If the model or validation fails, the inquiry is handed to a human.
 
-**Key decisions to resolve:** conversation retention, consent, personally identifiable information, prompt-injection handling, model costs, and escalation to a human.
+**Ongoing review areas:** conversation retention, consent, personally identifiable information, prompt-injection handling, and model costs.
 
 ## Data flow and persistence
 
