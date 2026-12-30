@@ -34,7 +34,7 @@ These are concise records of the design rationale. They are **not claims that al
 
 ## ADR-004: AI assistance remains optional
 
-**Status:** Proposed
+**Status:** Accepted (live)
 
 **Context:** Prospective clients may benefit from guided problem discovery, but a chat assistant should not be a prerequisite for contacting the company.
 
